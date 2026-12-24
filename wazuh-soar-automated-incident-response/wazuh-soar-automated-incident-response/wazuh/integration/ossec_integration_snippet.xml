@@ -1,0 +1,9 @@
+<!-- Add inside <ossec_config> in /var/ossec/etc/ossec.conf on the Wazuh manager.
+     Change hook_url to your n8n webhook address.
+     100013 is the experimental port-scan rule; remove it if you do not use it. -->
+<integration>
+  <name>custom-n8n</name>
+  <hook_url>http://<VPS1_IP>:5678/webhook/wazuh-alert</hook_url>
+  <rule_id>5712,5763,100011,100013</rule_id>
+  <alert_format>json</alert_format>
+</integration>
